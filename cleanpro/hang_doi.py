@@ -62,8 +62,30 @@ class LinkedQueue:
     def size(self):
         """Trả về số phần tử trong hàng, O(1)."""
         # HOAN_THIEN
+        return self._size
 
+    def roi_hang(self, value):
         """PHA 2 (Mục 4.6). Đơn giặt có mã đơn giặt value rời hàng: bỏ node đầu tiên có giá trị value.
         Có thì trả True, không có thì trả False và hàng giữ nguyên."""
-        # PHA_2
-        return self._size
+        # Bước 1: tìm node đầu tiên có giá trị value, đồng thời nhớ node đứng trước nó.
+        truoc = None
+        hien_tai = self.head
+        while hien_tai is not None and hien_tai.value != value:
+            truoc = hien_tai
+            hien_tai = hien_tai.next
+
+        # Không tìm thấy (kể cả hàng rỗng): giữ nguyên hàng.
+        if hien_tai is None:
+            return False
+
+        # Bước 2: gỡ node.
+        if truoc is None:                 # node cần bỏ là node đầu hàng
+            self.head = hien_tai.next
+        else:                             # node ở giữa hoặc cuối hàng
+            truoc.next = hien_tai.next
+
+        if hien_tai is self.tail:         # node cần bỏ là node cuối hàng (kể cả đơn giặt duy nhất)
+            self.tail = truoc             # truoc là None nếu hàng chỉ có 1 node -> tail = None
+
+        self._size -= 1
+        return True
